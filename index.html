@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نظام الموافقة الواحدة</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* خلفية عامة */
+body {
+  margin:0;
+  font-family:'Cairo', sans-serif;
+  background: linear-gradient(-45deg, #0f0f0f, #1a1a1a, #000000);
+  color:#fff;
+}
+
+/* تسجيل الدخول */
+#loginPage {
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* صندوق الدخول */
+.login-box {
+  backdrop-filter: blur(15px);
+  background: rgba(255,255,255,0.05);
+  padding:40px;
+  border-radius:20px;
+  box-shadow: 0 0 25px #00f7ff, 0 0 50px #ff00c8;
+  width:320px;
+  text-align:center;
+  animation: fadeIn 1.5s ease;
+}
+
+.login-box h1 {
+  margin-bottom:20px;
+  text-shadow: 0 0 15px #00f7ff;
+}
+
+.login-box input {
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border:none;
+  border-radius:10px;
+  outline:none;
+}
+
+.login-box button {
+  width:100%;
+  padding:12px;
+  background: linear-gradient(45deg,#00f7ff,#ff00c8);
+  border:none;
+  border-radius:10px;
+  font-size:1.1em;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.login-box button:hover {
+  transform:scale(1.08);
+  box-shadow:0 0 20px #00f7ff, 0 0 40px #ff00c8;
+}
+
+#error {
+  color:red;
+  display:none;
+  margin-top:10px;
+}
+
+/* الصفحة الرئيسية */
+#mainPage {
+  display:none;
+  min-height:100vh;
+  padding:50px;
+  text-align:center;
+  background: radial-gradient(circle at top, #1a1a1a, #000);
+}
+
+/* العنوان */
+.main-title {
+  font-size:3.5em;
+  margin-bottom:10px;
+  text-shadow: 
+    0 0 10px #00f7ff,
+    0 0 20px #00f7ff,
+    0 0 40px #ff00c8;
+}
+
+/* الوصف */
+.subtitle {
+  color:#bbb;
+  margin-bottom:40px;
+}
+
+/* الكروت */
+.cards {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:25px;
+}
+
+/* الكارت */
+.card {
+  background: rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  padding:30px;
+  width:250px;
+  border-radius:20px;
+  cursor:pointer;
+  transition:0.4s;
+}
+
+.card:hover {
+  transform:translateY(-10px) scale(1.05);
+  box-shadow: 
+    0 0 20px #00f7ff,
+    0 0 40px #ff00c8;
+}
+
+.card h2 {
+  margin-bottom:10px;
+}
+
+.card p {
+  color:#ccc;
+}
+
+/* انيميشن */
+@keyframes fadeIn {
+  from { opacity:0; transform:translateY(40px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- تسجيل الدخول -->
+<div id="loginPage">
+  <div class="login-box">
+    <h1>تسجيل الدخول</h1>
+
+    <form onsubmit="login(event)">
+      <input type="text" id="username" placeholder="اسم المستخدم" required>
+      <input type="password" id="password" placeholder="كلمة السر" required>
+      <button type="submit">دخول</button>
+    </form>
+
+    <div id="error">بيانات غير صحيحة</div>
+  </div>
+</div>
+
+<!-- الصفحة الرئيسية -->
+<div id="mainPage">
+
+  <h1 class="main-title">🔥 نظام الموافقة الواحدة 🔥</h1>
+  <p class="subtitle">بوابتك الذكية لرحلة استثمار رقمية متكاملة</p>
+
+  <div class="cards">
+
+    <div class="card" onclick="go('journey.html')">
+      <h2>🚀 رحلة المستثمر</h2>
+      <p>ابدأ خطواتك الاستثمارية بسهولة</p>
+    </div>
+
+    <div class="card" onclick="go('digital.html')">
+      <h2>💻 التحول الرقمي</h2>
+      <p>رؤية حديثة لتطوير الخدمات</p>
+    </div>
+
+    <div class="card" onclick="go('evaluation.html')">
+      <h2>📊 التقييم</h2>
+      <p>تحليل الأداء وقياس الجودة</p>
+    </div>
+
+    <div class="card" onclick="go('recommendations.html')">
+      <h2>🔥 التوصيات</h2>
+      <p>أفضل الحلول والتطويرات المقترحة</p>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+function login(e) {
+  e.preventDefault();
+
+  const user = document.getElementById("username").value;
+  const pass = document.getElementById("password").value;
+
+  if(user === "admin" && pass === "12345") {
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("mainPage").style.display = "block";
+  } else {
+    document.getElementById("error").style.display = "block";
+  }
+}
+
+function go(page) {
+  window.location.href = page;
+}
+
+</script>
+
+</body>
+</html>

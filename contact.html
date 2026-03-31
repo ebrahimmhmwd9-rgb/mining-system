@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تواصل معنا - نظام الموافقة الواحدة</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="logo">نظام الموافقة الواحدة</div>
+  <div class="nav-links">
+    <a href="index.html">الرئيسية</a>
+    <a href="journey.html">رحلة المستثمر</a>
+    <a href="digital.html">التحول الرقمي</a>
+    <a href="evaluation.html">التقييم</a>
+    <a href="recommendations.html">التوصيات</a>
+    <a href="contact.html" class="active">تواصل معنا</a>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="contact-hero" data-aos="fade-down">
+  <h1>تواصل معنا بسهولة وسرعة</h1>
+  <p>نحن هنا للرد على استفساراتك وملاحظاتك في أسرع وقت ممكن.</p>
+</section>
+
+<!-- Contact Form -->
+<section class="contact-section" data-aos="fade-up">
+  <form class="contact-form" onsubmit="fakeSend(event)">
+    <div class="form-group">
+      <label>الاسم:</label>
+      <input type="text" placeholder="أدخل اسمك" required>
+    </div>
+
+    <div class="form-group">
+      <label>البريد الإلكتروني:</label>
+      <input type="email" placeholder="أدخل بريدك الإلكتروني" required>
+    </div>
+
+    <div class="form-group">
+      <label>رسالتك:</label>
+      <textarea placeholder="اكتب رسالتك هنا..." rows="6" required></textarea>
+    </div>
+
+    <button type="submit">إرسال</button>
+  </form>
+</section>
+
+<!-- Footer -->
+<footer>
+  جميع الحقوق محفوظة © 2026
+</footer>
+
+<!-- Scripts -->
+<script src="script.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+  AOS.init({duration:800});
+</script>
+
+</body>
+</html>

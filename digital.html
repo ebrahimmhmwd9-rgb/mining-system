@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التحول الرقمي – منصة GSB</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo"><i class="fas fa-cogs"></i> نظام الموافقة الواحدة</div>
+  <div class="nav-links">
+    <a href="index.html">الرئيسية</a>
+    <a href="journey.html">رحلة المستثمر</a>
+    <a href="digital.html" class="active">التحول الرقمي</a>
+    <a href="evaluation.html">التقييم</a>
+    <a href="recommendations.html">التوصيات</a>
+    <a href="contact.html">تواصل معنا</a>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+  <h1>التحول الرقمي – منصة الموافقة الواحدة</h1>
+  <p>تتبع جميع الإجراءات الحكومية لمشاريع التعدين والطاقة بطريقة رقمية، مع عرض كل التفاصيل والسرعة والشفافية في دقائق بدل أشهر.</p>
+</section>
+
+<!-- Table Section -->
+<section>
+  <h2>المحطات الرقمية والإجراءات</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>رقم</th>
+        <th>الجهة</th>
+        <th>الإجراء التقليدي</th>
+        <th>الإجراء الرقمي</th>
+        <th>المدة المتوقعة</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><i class="fas fa-bolt"></i> وزارة الطاقة</td>
+        <td>تقديم الطلب الورقي وجمع التواقيع</td>
+        <td>رفع الملف رقميًا عبر نافذة موحدة</td>
+        <td>5 دقائق</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><i class="fas fa-map"></i> دائرة الأراضي</td>
+        <td>إثبات ملكية الأرض وانتظار المخططات</td>
+        <td>الوصول للبيانات رقميًا مباشرة</td>
+        <td>10 دقائق</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><i class="fas fa-leaf"></i> وزارة البيئة</td>
+        <td>الكشف الميداني ودراسة الأثر البيئي</td>
+        <td>رفع التقرير رقميًا ومتابعة إلكترونية</td>
+        <td>15 دقيقة</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><i class="fas fa-seedling"></i> وزارة الزراعة</td>
+        <td>الحصول على كتاب عدم ممانعة يدوي</td>
+        <td>الموافقة التلقائية خلال 14 يوم</td>
+        <td>فوري</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><i class="fas fa-shield-alt"></i> الموافقات الأمنية</td>
+        <td>انتظار الكتب الرسمية والتدقيق</td>
+        <td>تدقيق رقمي لحظي للشركاء والموقع</td>
+        <td>10 دقائق</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- Progress Bars Section -->
+<section>
+  <h2>سرعة وكفاءة الإجراءات الرقمية</h2>
+  <div class="bars-container">
+    <div class="bar" data-width="95%"><i class="fas fa-bolt"></i> وزارة الطاقة – 95%</div>
+    <div class="bar" data-width="90%"><i class="fas fa-map"></i> دائرة الأراضي – 90%</div>
+    <div class="bar" data-width="85%"><i class="fas fa-leaf"></i> وزارة البيئة – 85%</div>
+    <div class="bar" data-width="100%"><i class="fas fa-seedling"></i> وزارة الزراعة – 100%</div>
+    <div class="bar" data-width="92%"><i class="fas fa-shield-alt"></i> الموافقات الأمنية – 92%</div>
+  </div>
+</section>
+
+<footer>
+  جميع الحقوق محفوظة © 2026
+</footer>
+
+<script>
+  const bars = document.querySelectorAll('.bar');
+  bars.forEach(bar => {
+    const width = bar.getAttribute('data-width');
+    bar.style.width = '0';
+    setTimeout(() => { bar.style.width = width; }, 300);
+  });
+</script>
+</body>
+</html>

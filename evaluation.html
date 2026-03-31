@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تقييم النظام الرقمي  </title>
+<link rel="stylesheet" href="style.css">
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Leaflet + Heatmap -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+
+<style>
+body {margin:0; font-family:'Cairo',sans-serif; background:#111; color:white;}
+nav{display:flex; justify-content:space-between; padding:20px 40px; background:linear-gradient(90deg,#FF4500,#FF8C00);}
+nav a{color:white; margin:0 15px; font-weight:bold; text-decoration:none; transition:0.3s;}
+nav a:hover{color:#FFD700; text-shadow:0 0 10px #FFD700;}
+nav a.active{text-decoration:underline;}
+section{padding:60px 20px;}
+h2{text-align:center; font-size:3em; margin-bottom:40px; color:#FFD700; text-shadow:2px 2px 10px black;}
+canvas,#map{display:block; margin:auto; max-width:90%; border-radius:20px; box-shadow:0 0 30px #FF4500;}
+.progress-container{width:90%; margin:auto;}
+.progress-bar{margin-bottom:20px; background:#222; border-radius:20px; overflow:hidden; height:35px;}
+.progress-bar span{display:block; height:100%; border-radius:20px; background:linear-gradient(90deg,#FFD700,#FF4500); text-align:right; padding-right:10px; font-weight:bold; line-height:35px; color:black;}
+footer{background:linear-gradient(90deg,#FF4500,#FF8C00); text-align:center; padding:25px 0; font-size:1.3em; text-shadow:1px 1px 5px black;}
+.hero{background:linear-gradient(135deg,#FF4500,#FF8C00); text-align:center; padding:60px 20px;}
+.hero h1{font-size:3.5em; text-shadow:2px 2px 10px black; margin-bottom:15px;}
+.hero p{font-size:1.5em; margin-top:15px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div>نظام الموافقة الواحدة</div>
+  <div>
+    <a href="index.html">الرئيسية</a>
+    <a href="journey.html">رحلة المستثمر</a>
+    <a href="digital.html">التحول الرقمي</a>
+    <a href="evaluation.html" class="active">التقييم</a>
+    <a href="recommendations.html">التوصيات</a>
+    <a href="contact.html">تواصل معنا</a>
+  </div>
+</nav>
+<section class="hero">
+  <h1>تقييم النظام الرقمي في الأردن </h1>
+  <p>خريطة تفاعلية مع كفاءة مؤشرات النظام </p>
+</section>
+<section>
+  <h2>زمن معالجة الرخص (أيام)</h2>
+  <canvas id="timeChart" height="200"></canvas>
+</section>
+
+<section>
+  <h2>كفاءة النظام الرقمي (%)</h2>
+  <div class="progress-container">
+    <div class="progress-bar"><span style="width:95%">الطاقة – %95</span></div>
+    <div class="progress-bar"><span style="width:90%">الأراضي – %90</span></div>
+    <div class="progress-bar"><span style="width:85%">البيئة – %85</span></div>
+    <div class="progress-bar"><span style="width:80%">الزراعة – %80</span></div>
+    <div class="progress-bar"><span style="width:75%">الأمن – %75</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>الخريطة التفاعلية من مناطق التعدين في الأردن</h2>
+  <div id="map" style="height:600px;"></div>
+</section>
+
+<footer>جميع الحقوق محفوظة © 2026</footer>
+
+<script>
+// Chart.js
+const ctx = document.getElementById('timeChart').getContext('2d');
+new Chart(ctx,{
+  type:'bar',
+  data:{
+    labels:['الطاقة','الأراضي','البيئة','الزراعة','الأمن'],
+    datasets:[{
+      label:'الزمن بالأيام',
+      data:[5,10,15,7,12],
+      backgroundColor:[
+        'rgba(255,69,0,0.9)',
+        'rgba(255,140,0,0.9)',
+        'rgba(255,215,0,0.9)',
+        'rgba(50,205,50,0.9)',
+        'rgba(30,144,255,0.9)'
+      ],
+      borderWidth:3
+    }]
+  },
+  options:{
+    responsive:true,
+    plugins:{
+      title:{display:true,text:'زمن معالجة الرخص في الأردن',color:'#FFD700',font:{size:28,weight:'bold'}},
+      legend:{display:false}
+    },
+    scales:{
+      y:{beginAtZero:true,ticks:{color:'#fff',font:{size:18}}},
+      x:{ticks:{color:'#fff',font:{size:18}}}
+    }
+  }
+});
+
+// Leaflet Map + Heatmap
+const map = L.map('map').setView([31.95,35.93],7);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors'}).addTo(map);
+
+const locations = [
+  {name:'عمان', coords:[31.9566,35.9457], weight:1.0, info:'مركز استثماري 🔥'},
+  {name:'وادي ملقا', coords:[30.68,35.79], weight:0.9, info:'منطقة غنية بالنحاس'},
+  {name:'جبل مبارك', coords:[32.0,35.63], weight:0.95, info:'منطقة ذهب رئيسية'},
+  {name:'الطفيلة', coords:[30.99,35.54], weight:0.8, info:'فرص متعددة للتعدين'},
+  {name:'العقبة', coords:[29.52,35.01], weight:0.7, info:'منطقة صناعية وتعدينية'}
+];
+
+locations.forEach(loc=>{
+  L.marker(loc.coords).addTo(map)
+    .bindPopup(`<b>${loc.name}</b><br>${loc.info}`);
+});
+
+const heatPoints = locations.map(loc=>[...loc.coords,loc.weight]);
+L.heatLayer(heatPoints,{radius:70,blur:40,maxZoom:10,gradient:{0.2:'blue',0.4:'lime',0.6:'orange',0.8:'red',1.0:'darkred'}}).addTo(map);
+</script>
+
+</body>
+</html>

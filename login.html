@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>تسجيل الدخول - نظام الموافقة الواحدة</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="preloader">
+  <div class="spinner"></div>
+</div>
+
+<div class="login-container" data-aos="fade-up">
+  <h2>تسجيل دخول الإدارة</h2>
+  <form id="loginForm" onsubmit="loginPage(event)">
+    <input type="text" id="username" placeholder="اسم المستخدم" required><br><br>
+    <input type="password" id="password" placeholder="كلمة السر" required><br><br>
+    <button type="submit">دخول</button>
+  </form>
+</div>
+
+<script src="script.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+AOS.init();
+window.onload=function(){
+  const preloader=document.getElementById("preloader");
+  if(preloader) preloader.style.display="none";
+}
+</script>
+</body>
+</html>
